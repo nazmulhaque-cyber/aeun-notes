@@ -13,13 +13,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#F6F7F6;--card:#FFFFFF;--head:#FFFFFF;--sheet:#FFFFFF;--text:#191B1E;--muted:#6B7280;
-  --border:#E3E6E3;--accent:#1D6FF2;--accent-soft:#E5F6EC;--danger:#DC2626;
+  --border:#E3E6E3;--accent:#1D6FF2;--accent-soft:#E2EBFF;--danger:#DC2626;
   --shadow:0 10px 30px rgba(15,17,21,.18);
   --c-yellow:#FFF3C4;--c-mint:#D8F3E2;--c-sky:#D9EBFF;--c-rose:#FFE1E8;--c-lav:#E8E2FF;
 }
 html[data-theme="dark"]{
   --bg:#101214;--card:#1B1E22;--head:#15171A;--sheet:#1E2126;--text:#ECEEF0;--muted:#9BA1A8;
-  --border:#2C3036;--accent:#5B93FF;--accent-soft:#14301F;
+  --border:#2C3036;--accent:#5B93FF;--accent-soft:#1A2C47;
   --shadow:0 10px 30px rgba(0,0,0,.55);
   --c-yellow:#3A3421;--c-mint:#1E3329;--c-sky:#1E2E40;--c-rose:#3B252C;--c-lav:#2B2742;
 }
@@ -66,7 +66,7 @@ main.list .grid{grid-template-columns:1fr}
 .tag{font-size:11px;background:rgba(127,127,127,.15);padding:2px 8px;border-radius:10px;color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:52px 24px;font-size:15.5px;line-height:1.65}
 .empty .ring{width:84px;height:84px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(22,163,74,.4);z-index:40;transition:transform .1s ease}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(29,111,242,.4);z-index:40;transition:transform .1s ease}
 .fab:active{transform:scale(.93)}
 .backdrop{position:fixed;inset:0;background:rgba(10,10,12,.45);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:50}
 .backdrop.show{opacity:1;pointer-events:auto}
@@ -77,6 +77,7 @@ main.list .grid{grid-template-columns:1fr}
 .sheetbtn{display:flex;align-items:center;gap:14px;width:100%;padding:13px 10px;font-size:16px;font-weight:600;border-radius:12px;text-align:left;color:var(--text)}
 .sheetbtn:active{background:var(--accent-soft)}
 .sheetbtn.danger{color:var(--danger)}
+.sheetdiv{height:1px;background:var(--border);margin:8px 6px}
 .overlay{position:fixed;inset:0;background:var(--bg);z-index:60;transform:translateY(100%);transition:transform .24s ease;display:flex;flex-direction:column;visibility:hidden}
 .overlay.show{transform:none;visibility:visible}
 .overlay.cbg-yellow{background:var(--c-yellow)}.overlay.cbg-mint{background:var(--c-mint)}.overlay.cbg-sky{background:var(--c-sky)}.overlay.cbg-rose{background:var(--c-rose)}.overlay.cbg-lavender{background:var(--c-lav)}
@@ -97,14 +98,15 @@ main.list .grid{grid-template-columns:1fr}
 .dot.sel{border-color:var(--accent);transform:scale(1.14)}
 .dot[data-color="default"]{background:var(--card)}.dot[data-color="yellow"]{background:var(--c-yellow)}.dot[data-color="mint"]{background:var(--c-mint)}.dot[data-color="sky"]{background:var(--c-sky)}.dot[data-color="rose"]{background:var(--c-rose)}.dot[data-color="lavender"]{background:var(--c-lav)}
 .chkToggle{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);margin-left:auto;cursor:pointer}
+.edited{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
 .chkToggle input{width:18px;height:18px;accent-color:var(--accent)}
 .snack{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:#22252A;color:#F3F4F6;padding:11px 16px;border-radius:12px;display:flex;align-items:center;gap:16px;font-size:14.5px;z-index:70;transition:transform .22s ease;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
 .snack.show{transform:translate(-50%,0)}
 .snack button{color:#4ADE80;font-weight:700;font-size:14.5px;padding:2px 4px}
 </style>
 <style>
-@font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
-@font-face{ font-family:'Bornomala'; src:url('https://nazmulhaque-cyber.github.io/aeun-tools/fonts/Bornomala-Bold.ttf') format('truetype'); font-weight:700; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+@font-face{ font-family:'Bornomala'; src:url('fonts/Bornomala-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
+@font-face{ font-family:'Bornomala'; src:url('fonts/Bornomala-Bold.ttf') format('truetype'); font-weight:700; font-display:swap; unicode-range:U+0980-09FF,U+200C-200D; }
 body{ font-family:'Bornomala',"Hind Siliguri",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",Arial,sans-serif !important; }
 .aeun-bar{position:relative;z-index:60;background:#081627;color:#C7D6EA;font-family:'Bornomala',sans-serif;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font-size:.86rem}
 .aeun-bar a{color:#fff;text-decoration:none;font-weight:700;min-height:32px;display:inline-flex;align-items:center}
@@ -119,6 +121,7 @@ body{ font-family:'Bornomala',"Hind Siliguri",-apple-system,BlinkMacSystemFont,"
       <img class="logo" src="icon.svg" alt="">
       <div class="appname">AEUN Notes</div>
       <button class="icobtn" id="installBtn" style="display:none" aria-label="Install app"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></button>
+      <button class="icobtn" id="sortBtn" aria-label="Sort notes"></button>
       <button class="icobtn" id="layoutBtn" aria-label="Toggle layout"></button>
       <button class="icobtn" id="themeBtn" aria-label="Toggle dark mode"></button>
       <button class="icobtn langbtn" id="langBtn" aria-label="Language">EN</button>
@@ -150,6 +153,10 @@ body{ font-family:'Bornomala',"Hind Siliguri",-apple-system,BlinkMacSystemFont,"
   <h4 id="chooserTitle"></h4>
   <button class="sheetbtn" id="chooseNote"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="chooseNoteTxt"></span></button>
   <button class="sheetbtn" id="chooseList"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 1.5 1.5L7 5"/><path d="M11 6h10"/><path d="m3 12 1.5 1.5L7 11"/><path d="M11 12h10"/><path d="m3 18 1.5 1.5L7 17"/><path d="M11 18h10"/></svg><span id="chooseListTxt"></span></button>
+  <div class="sheetdiv"></div>
+  <button class="sheetbtn" id="exportBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg><span id="exportTxt"></span></button>
+  <button class="sheetbtn" id="importBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="m7 13 5-5 5 5"/><path d="M4 3h16"/></svg><span id="importTxt"></span></button>
+  <input type="file" id="importFile" accept=".json,application/json" style="display:none">
 </div>
 
 <div class="sheet" id="menuSheet">
@@ -174,6 +181,7 @@ body{ font-family:'Bornomala',"Hind Siliguri",-apple-system,BlinkMacSystemFont,"
   <div class="ed-foot">
     <div id="edColors" style="display:flex;gap:9px"></div>
     <label class="chkToggle" id="edBottomWrap" style="display:none"><input type="checkbox" id="edBottom"><span id="edBottomTxt"></span></label>
+    <span class="edited" id="edEdited"></span>
   </div>
 </div>
 
@@ -189,14 +197,18 @@ emptyAll:'No notes yet.\nTap + to write your first note.',emptyNotes:'No notes h
 emptyArchive:'Nothing in Archive.',emptyTrash:'Trash is empty.',emptySearch:'No results for “',pinned:'Pinned',others:'Others',more:'more',
 pin:'Pin',unpin:'Unpin',archiveA:'Archive',unarchive:'Unarchive',del:'Delete',restore:'Restore',delForever:'Delete forever',
 undo:'Undo',deleted:'Moved to Trash',restored:'Note restored',deletedForever:'Deleted forever',archived:'Archived',
-unarchived:'Moved back to notes',pinnedMsg:'Pinned',unpinnedMsg:'Unpinned',checkedBottom:'Checked items move to bottom'},
+unarchived:'Moved back to notes',pinnedMsg:'Pinned',unpinnedMsg:'Unpinned',checkedBottom:'Checked items move to bottom',
+sortPinned:'Pinned first',sortModified:'Recently modified',sortCreated:'Recently created',sortAlpha:'Alphabetical',sortColor:'By colour',
+exportBackup:'Export backup',importBackup:'Import backup',exportOk:'Backup downloaded',importOk:'Backup imported',importFail:'Could not import that file',lastEdited:'Last edited'},
 bn:{searchPh:'নোট খুঁজুন',all:'সব',notes:'নোট',checklists:'চেকলিস্ট',archive:'আর্কাইভ',trash:'ট্র্যাশ',
 create:'তৈরি করুন',newNote:'নোট',newChecklist:'চেকলিস্ট',titlePh:'শিরোনাম',bodyPh:'নোট লিখুন…',itemPh:'আইটেম লিখুন',addItem:'আইটেম যোগ করুন',
 emptyAll:'এখনো কোনো নোট নেই।\n+ চেপে প্রথম নোট লিখুন।',emptyNotes:'এখানে কোনো নোট নেই।',emptyChecklists:'এখানে কোনো চেকলিস্ট নেই।',
 emptyArchive:'আর্কাইভে কিছু নেই।',emptyTrash:'ট্র্যাশ খালি।',emptySearch:'কোনো ফলাফল নেই: “',pinned:'পিন করা',others:'অন্যান্য',more:'আরও',
 pin:'পিন করুন',unpin:'পিন খুলুন',archiveA:'আর্কাইভ',unarchive:'আর্কাইভ থেকে ফেরত',del:'মুছুন',restore:'ফিরিয়ে আনুন',delForever:'চিরতরে মুছুন',
 undo:'Undo',deleted:'ট্র্যাশে পাঠানো হয়েছে',restored:'নোট ফিরিয়ে আনা হয়েছে',deletedForever:'চিরতরে মুছে ফেলা হয়েছে',archived:'আর্কাইভ করা হয়েছে',
-unarchived:'নোটে ফিরিয়ে আনা হয়েছে',pinnedMsg:'পিন করা হয়েছে',unpinnedMsg:'পিন খোলা হয়েছে',checkedBottom:'সম্পন্ন আইটেম নিচে যাবে'}
+unarchived:'নোটে ফিরিয়ে আনা হয়েছে',pinnedMsg:'পিন করা হয়েছে',unpinnedMsg:'পিন খোলা হয়েছে',checkedBottom:'সম্পন্ন আইটেম নিচে যাবে',
+sortPinned:'পিন করা আগে',sortModified:'সাম্প্রতিক পরিবর্তন',sortCreated:'সাম্প্রতিক তৈরি',sortAlpha:'বর্ণানুক্রমিক',sortColor:'রঙ অনুযায়ী',
+exportBackup:'ব্যাকআপ এক্সপোর্ট',importBackup:'ব্যাকআপ ইমপোর্ট',exportOk:'ব্যাকআপ ডাউনলোড হয়েছে',importOk:'ব্যাকআপ আমদানি হয়েছে',importFail:'ফাইলটি আমদানি করা যায়নি',lastEdited:'শেষ সম্পাদনা'}
 };
 var I={
 pin:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0C19.5 15.5 12 21.5 12 21.5Z"/><circle cx="12" cy="9.8" r="2.8" fill="var(--card)"/></svg>',
@@ -210,7 +222,8 @@ moon:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="curren
 sun:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M19 5l-1.6 1.6M6.6 17.4 5 19"/></svg>',
 archive:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>',
 trash:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6.5 7 7.4 19a1 1 0 0 0 1 .9h7.2a1 1 0 0 0 1-.9L17.5 7"/></svg>',
-restore:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 5 9l3.5 3.5"/><path d="M5 9h9a5 5 0 0 1 0 10h-3.5"/></svg>'
+restore:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5 5 9l3.5 3.5"/><path d="M5 9h9a5 5 0 0 1 0 10h-3.5"/></svg>',
+sort:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg>'
 };
 function $(s){return document.querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -260,8 +273,8 @@ function readStoredNotes(){
   return null;
 }
 var STARTER_COPY={
-en:{noteTitle:'Welcome to AEUN Notes',noteBody:'Your calm, distraction-free notepad. Everything saves automatically on your device and works offline. If you delete something by mistake, tap Undo (or press Ctrl+Z).',noteTags:['welcome','offline'],listTitle:'Quick checklist',listTags:['checklist'],listItems:['Tap a checkbox on a card to complete an item','Tap Undo if you delete something by mistake','Try Lined paper or Dark mode from the menu']},
-bn:{noteTitle:'AEUN Notes-এ স্বাগতম',noteBody:'আপনার শান্ত, মনোযোগ-বান্ধব নোটপ্যাড। সবকিছু আপনার ডিভাইসে নিজে থেকেই সেভ হয় এবং অফলাইনেও কাজ করে। ভুল করে কিছু মুছে ফেললে Undo চাপুন (বা Ctrl+Z)।',noteTags:['স্বাগতম','অফলাইন'],listTitle:'দ্রুত চেকলিস্ট',listTags:['চেকলিস্ট'],listItems:['কার্ডের চেকবক্সে ট্যাপ করে কাজ সম্পন্ন করুন','ভুল করে কিছু মুছলে Undo চাপুন','মেনু থেকে লাইনযুক্ত কাগজ বা ডার্ক মোড চালু করে দেখুন']}
+en:{noteTitle:'Welcome to AEUN Notes',noteBody:'Your calm, distraction-free notepad. Everything saves automatically on your device and works offline. If you delete something by mistake, tap Undo (or press Ctrl+Z).',noteTags:['welcome','offline'],listTitle:'Quick checklist',listTags:['checklist'],listItems:['Tap a checkbox on a card to complete an item','Tap Undo if you delete something by mistake','Try Dark mode from the top bar']},
+bn:{noteTitle:'AEUN Notes-এ স্বাগতম',noteBody:'আপনার শান্ত, মনোযোগ-বান্ধব নোটপ্যাড। সবকিছু আপনার ডিভাইসে নিজে থেকেই সেভ হয় এবং অফলাইনেও কাজ করে। ভুল করে কিছু মুছে ফেললে Undo চাপুন (বা Ctrl+Z)।',noteTags:['স্বাগতম','অফলাইন'],listTitle:'দ্রুত চেকলিস্ট',listTags:['চেকলিস্ট'],listItems:['কার্ডের চেকবক্সে ট্যাপ করে কাজ সম্পন্ন করুন','ভুল করে কিছু মুছলে Undo চাপুন','উপরের বার থেকে ডার্ক মোড চালু করে দেখুন']}
 };
 function createStarterNotes(language){
   var now=nowISO(), copy=STARTER_COPY[language]||STARTER_COPY.en;
@@ -319,9 +332,10 @@ function doUndo(){
 }
 /* ================= snackbar ================= */
 var snackTimer=null;
-function showSnack(msg){
+function showSnack(msg,hideUndo){
   $('#snackMsg').textContent=msg;
   $('#snackUndo').textContent=t().undo;
+  $('#snackUndo').style.display=hideUndo?'none':'';
   $('#snack').classList.add('show');
   clearTimeout(snackTimer);
   snackTimer=setTimeout(hideSnack,5000);
@@ -398,7 +412,7 @@ function renderChips(){
   $('#chips').innerHTML=defs.map(function(d){return '<button class="chip'+(filter===d[0]?' on':'')+'" data-filter="'+d[0]+'">'+esc(d[1])+'<span class="cnt">'+d[2]+'</span></button>'}).join('');
 }
 function emptyText(){
-  if(query)return t().emptySearch+esc(query)+'”';
+  if(query)return t().emptySearch+query+'”';
   if(filter==='note')return t().emptyNotes;
   if(filter==='checklist')return t().emptyChecklists;
   if(filter==='archive')return t().emptyArchive;
@@ -433,6 +447,54 @@ $('#backdrop').addEventListener('click',hideSheets);
 $('#fab').addEventListener('click',function(){showSheet($('#chooser'))});
 $('#chooseNote').addEventListener('click',function(){hideSheets(); openEditor(null,'note')});
 $('#chooseList').addEventListener('click',function(){hideSheets(); openEditor(null,'checklist')});
+
+/* ================= sort ================= */
+var SORT_OPTS=['pinned_first','modified_time','created_time','alphabetical','color'];
+function sortName(){
+  var names={pinned_first:t().sortPinned,modified_time:t().sortModified,created_time:t().sortCreated,alphabetical:t().sortAlpha,color:t().sortColor};
+  return names[sortOpt]||t().sortPinned;
+}
+function applySortBtn(){$('#sortBtn').innerHTML=I.sort; $('#sortBtn').title=sortName()}
+$('#sortBtn').addEventListener('click',function(){
+  var i=SORT_OPTS.indexOf(sortOpt);
+  sortOpt=SORT_OPTS[(i+1)%SORT_OPTS.length];
+  setSetting(K_SORT,sortOpt);
+  applySortBtn(); render();
+  showSnack(sortName(),true);
+});
+/* ================= export / import backup ================= */
+function exportBackup(){
+  try{
+    var blob=new Blob([JSON.stringify(notes,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    var d=new Date(), pad=function(n){return String(n).padStart(2,'0')};
+    a.href=URL.createObjectURL(blob);
+    a.download='aeun-notes-backup-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+    showSnack(t().exportOk,true);
+  }catch(e){showSnack(t().importFail,true)}
+}
+function importBackup(file){
+  if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var parsed=JSON.parse(rd.result);
+      if(!Array.isArray(parsed)||!parsed.every(function(x){return x&&typeof x==='object'}))throw new Error('bad backup');
+      var incoming=normalizeNotes(parsed);
+      pushUndo();
+      notes=incoming;
+      persist(); render();
+      showSnack(t().importOk,true);
+    }catch(e){showSnack(t().importFail,true)}
+  };
+  rd.onerror=function(){showSnack(t().importFail,true)};
+  rd.readAsText(file);
+}
+$('#exportBtn').addEventListener('click',function(){hideSheets(); exportBackup()});
+$('#importBtn').addEventListener('click',function(){hideSheets(); $('#importFile').click()});
+$('#importFile').addEventListener('change',function(){importBackup(this.files&&this.files[0]); this.value=''});
 
 var menuId=null;
 function menuBtn(act,icon,label,danger){return '<button class="sheetbtn'+(danger?' danger':'')+'" data-mact="'+act+'">'+icon+'<span>'+esc(label)+'</span></button>'}
@@ -525,6 +587,8 @@ function buildEditor(){
   $('#edBottom').checked=ed.moveCheckedToBottom;
   $('#edBottomTxt').textContent=t().checkedBottom;
   $('#edAddRowTxt').textContent=t().addItem;
+  var edDate=new Date(ed.updatedAt);
+  $('#edEdited').textContent=isNaN(edDate.getTime())?'':t().lastEdited+': '+edDate.toLocaleDateString(lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'})+' '+edDate.toLocaleTimeString(lang==='bn'?'bn-BD':'en-GB',{hour:'numeric',minute:'2-digit'});
   if(isList)renderEdRows();
   autoGrow();
 }
@@ -645,6 +709,9 @@ function applyLang(){
   $('#chooserTitle').textContent=t().create;
   $('#chooseNoteTxt').textContent=t().newNote;
   $('#chooseListTxt').textContent=t().newChecklist;
+  $('#exportTxt').textContent=t().exportBackup;
+  $('#importTxt').textContent=t().importBackup;
+  applySortBtn();
   $('#snackUndo').textContent=t().undo;
 }
 $('#themeBtn').addEventListener('click',function(){theme=theme==='dark'?'light':'dark'; setSetting(K_THEME,theme); applyTheme()});
