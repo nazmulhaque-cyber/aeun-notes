@@ -1,12 +1,10 @@
 'use strict';
-var CACHE = 'aeun-notes-shell-v6';
+var CACHE = 'aeun-notes-shell-v5';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
-  './fonts/Bornomala-Regular.ttf',
-  './fonts/Bornomala-Bold.ttf',
   './pwa-192x192.png',
   './pwa-512x512.png',
   './pwa-maskable-512x512.png',
