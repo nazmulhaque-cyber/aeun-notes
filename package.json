@@ -1,0 +1,1 @@
+{"dependencies":{"@capacitor/android":"^7.6.11","@capacitor/core":"^7.6.11"},"description":"AEUN Notes — a calm, offline-first notes and checklist app in English and Bangla.","devDependencies":{"@capacitor/cli":"^7.6.11"},"name":"aeun-notes","private":true,"scripts":{"sync":"npx cap sync"},"type":"module","version":"1.0.0"}
